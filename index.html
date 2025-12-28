@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE LENS | Professional Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;700;900&family=Fraunces:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="nav-minimal container">
+        <div class="logo">THE<b>LENS</b></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#portfolio">Works</a>
+            <a href="#booking">Price</a>
+        </div>
+        <div class="nav-right">
+            <span class="status-dot"></span>
+            <span class="status-text">READY FOR PROJECTS</span>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero-section container reveal">
+            <div class="bio-grid">
+                <div class="bio-content">
+                    <span class="tag">BASED IN JAKARTA</span>
+                    <h1>Framing <i>unfiltered</i> moments.</h1>
+                    <p class="summary">
+                        Mendefinisikan ulang estetika visual. Fokus pada detail, emosi, dan kejujuran di setiap bingkai.
+                    </p>
+                    <div class="specialties">
+                        <div class="spec-item">
+                            <span class="spec-label">MAIN CRAFT</span>
+                            <span class="spec-value">Editorial & Commercial Photography</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bio-image-wrapper">
+                    <img src="https://images.pexels.com/photos/1264210/pexels-photo-1264210.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Photographer">
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="work-gallery">
+            <div class="container gallery-header-flex">
+                <div class="section-header">
+                    <h2>SELECTED <span>WORKS</span></h2>
+                    <p>Swipe or use buttons to browse &rarr;</p>
+                </div>
+                <div class="slider-nav">
+                    <button id="prevBtn" class="nav-btn">&larr;</button>
+                    <button id="nextBtn" class="nav-btn">&rarr;</button>
+                </div>
+            </div>
+            
+            <div class="slider-wrapper" id="sliderWrapper">
+                <div class="slider-track">
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1921168/pexels-photo-1921168.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.unsplash.com/photo-1604017011826-d3b4c23f8914?w=500&auto=format&fit=crop&q=60"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1852300/pexels-photo-1852300.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1154189/pexels-photo-1154189.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/936007/pexels-photo-936007.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                    <div class="slide-item"><img src="https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=800"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="booking" class="pricing-outer reveal">
+            <div class="container">
+                <h2 class="section-label">INVESTMENT</h2>
+                <div class="price-cards">
+                    <div class="p-card">
+                        <h3>Portrait</h3>
+                        <div class="p-price"><span>IDR</span> 2.5m</div>
+                        <ul>
+                            <li>2 Hours Sesi</li>
+                            <li>Full Digital Access</li>
+                        </ul>
+                        <a href="https://wa.me/628123456789" class="btn-wa">BOOK SESSION</a>
+                    </div>
+
+                    <div class="p-card featured">
+                        <span class="badge">BEST VALUE</span>
+                        <h3>Wedding</h3>
+                        <div class="p-price"><span>IDR</span> 10m</div>
+                        <ul>
+                            <li>Full Day Coverage</li>
+                            <li>Premium Album Set</li>
+                        </ul>
+                        <a href="https://wa.me/628123456789" class="btn-wa">BOOK WEDDING</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-simple container">
+        <p>&copy; 2025 THE LENS Studio.</p>
+        <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="mailto:hello@thelens.com">Email</a>
+            <a href="https://wa.me/628123456789">WhatsApp</a>
+        </div>
+    </footer>
+
+    <script>
+        // Animasi Reveal saat Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Logika Slider Navigasi
+        const slider = document.getElementById('sliderWrapper');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+
+        nextBtn.addEventListener('click', () => {
+            // Geser ke kanan sejauh lebar satu item + gap
+            slider.scrollBy({ left: 480, behavior: 'smooth' });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            // Geser ke kiri
+            slider.scrollBy({ left: -480, behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
